@@ -1,0 +1,1 @@
+{"description":"全国の電車・新幹線の運行情報をまとめて表示する公開サイト","engines":{"node":">=18"},"name":"densha","private":true,"scripts":{"dev":"node scripts/dev-server.js","test":"node --test test/*.test.js"},"version":"1.0.0"}

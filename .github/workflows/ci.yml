@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 🔍 必須ファイルの存在確認
+      - name: Required files
+        run: |
+          for f in \
+            public/index.html \
+            public/region.html \
+            public/style.css \
+            public/app.js \
+            public/region.js \
+            public/sw.js \
+            public/manifest.webmanifest \
+            public/icons/icon-192.png \
+            public/icons/icon-512.png \
+            api/overview.js \
+            api/region.js \
+            api/shinkansen.js \
+            api/_yahoo.js \
+            vercel.json \
+            package.json \
+            README.md \
+            DESIGN.md \
+            CHANGELOG.md \
+          ; do
+            if [ ! -f "$f" ]; then
+              echo "missing required file: $f"
+              exit 1
+            fi
+          done
+
+      # 🔍 全 JavaScript の構文チェック
+      - name: Syntax check (node --check)
+        run: |
+          find api public test scripts -name '*.js' -print0 \
+            | xargs -0 -n 1 node --check
+
+      # 🔍 JSON ファイルの妥当性チェック
+      - name: JSON validation
+        run: |
+          node -e '
+            const fs = require("fs");
+            for (const f of ["package.json", "vercel.json", "public/manifest.webmanifest"]) {
+              JSON.parse(fs.readFileSync(f, "utf8"));
+              console.log("ok:", f);
+            }
+          '
+
+      # 🧪 パーサの単体テスト（フィクスチャ使用、ネットワーク不要）
+      - name: Unit tests
+        run: npm test
