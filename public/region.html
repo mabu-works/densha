@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地域の運行情報 | densha</title>
+<meta name="description" content="地域別の電車の運行情報（遅延・運転見合わせなど）を一覧表示します。出典: Yahoo!路線情報。">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a2a5e">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- 🧭 ヘッダー -->
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="logo" aria-hidden="true">🚃</span>
+    <h1>densha</h1>
+  </a>
+  <p class="tagline"><a href="/" style="color:#fff">← トップへ戻る</a></p>
+</header>
+
+<main>
+  <h2 id="regionTitle" style="font-size:18px;margin:6px 0 0">地域の運行情報</h2>
+  <div class="freshness" id="freshness">
+    <span id="fetchedAt">読み込み中…</span>
+    <button type="button" class="refresh-btn" id="refreshBtn">🔄 更新</button>
+  </div>
+
+  <!-- 🔍 絞り込み -->
+  <div style="margin-top:12px">
+    <input type="search" class="search-box" id="filterInput" placeholder="路線名で絞り込み" autocomplete="off">
+    <div class="filter-row">
+      <label><input type="checkbox" id="troubleOnly"> 異常のある路線だけ表示</label>
+      <span id="countText" style="color:var(--muted)"></span>
+    </div>
+  </div>
+
+  <!-- ⚠️ 異常のある路線 -->
+  <section class="block" id="troubleSection" aria-labelledby="troubleH" hidden>
+    <h2 id="troubleH">⚠️ 異常のある路線</h2>
+    <div id="troubleList"></div>
+  </section>
+
+  <!-- 🚃 全路線（会社別） -->
+  <section class="block" aria-labelledby="allH">
+    <h2 id="allH">🚃 全路線</h2>
+    <div id="companyList">
+      <div class="message">読み込み中…</div>
+    </div>
+  </section>
+</main>
+
+<!-- 📄 フッター: 出典と注意書き -->
+<footer class="site-footer">
+  <h2>出典・リンク</h2>
+  <ul>
+    <li>運行情報: <a href="https://transit.yahoo.co.jp/diainfo/" rel="noopener" target="_blank">Yahoo!路線情報</a>（各路線の詳細は路線ページへのリンクから確認できます）</li>
+  </ul>
+  <p>このサイトは個人が運営する非公式のまとめサイトです。表示には取得時点の情報が含まれます。最新・正確な情報と遅延証明書は、各社公式の案内で確認してください。</p>
+</footer>
+
+<script src="/region.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(function () { /* 登録失敗時は通常表示のみ */ });
+}
+</script>
+</body>
+</html>

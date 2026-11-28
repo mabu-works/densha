@@ -1,0 +1,355 @@
+/* 🚃 densha スタイル: モバイル優先のシンプルな1テーマ（ダーク/ライト切替なし） */
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #1c2733;
+  --muted: #5b6b7c;
+  --line: #dde4ec;
+  --brand: #0a2a5e;
+  --accent: #1155cc;
+  --normal: #1a7f37;
+  --normal-bg: #e6f4ea;
+  --delay: #9a6200;
+  --delay-bg: #fff1d6;
+  --suspended: #b3261e;
+  --suspended-bg: #fdecea;
+  --resumed: #1565c0;
+  --resumed-bg: #e3eefc;
+  --other: #5e35b1;
+  --other-bg: #ede7f6;
+  --unknown: #5b6b7c;
+  --unknown-bg: #eceff3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP",
+    "Yu Gothic UI", sans-serif;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* 🧭 ヘッダー */
+.site-header {
+  background: var(--brand);
+  color: #fff;
+  padding: 14px 16px 12px;
+}
+.site-header .brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #fff;
+}
+.site-header .brand:hover {
+  text-decoration: none;
+}
+.site-header .logo {
+  font-size: 24px;
+}
+.site-header h1 {
+  font-size: 20px;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+.site-header .tagline {
+  margin: 2px 0 0;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 12px 12px 32px;
+}
+
+section.block {
+  margin-top: 20px;
+}
+section.block > h2 {
+  font-size: 16px;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ⏱️ 取得時刻・状態バー */
+.freshness {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.freshness .stale-badge {
+  background: var(--delay-bg);
+  color: var(--delay);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-weight: 700;
+}
+.refresh-btn {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text);
+}
+.refresh-btn:active {
+  transform: scale(0.97);
+}
+
+/* 📊 サマリー */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px;
+}
+.summary-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.summary-card .num {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.summary-card .label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 🗾 地域カード */
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.region-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--text);
+}
+.region-card:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+}
+.region-card .region-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+.region-card .region-counts {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.region-card .region-counts .bad {
+  color: var(--suspended);
+  font-weight: 700;
+}
+.region-card .region-counts .warn {
+  color: var(--delay);
+  font-weight: 700;
+}
+
+/* 🏷️ ステータスチップ */
+.chip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.chip.normal {
+  background: var(--normal-bg);
+  color: var(--normal);
+}
+.chip.delay {
+  background: var(--delay-bg);
+  color: var(--delay);
+}
+.chip.suspended {
+  background: var(--suspended-bg);
+  color: var(--suspended);
+}
+.chip.resumed {
+  background: var(--resumed-bg);
+  color: var(--resumed);
+}
+.chip.other {
+  background: var(--other-bg);
+  color: var(--other);
+}
+.chip.unknown {
+  background: var(--unknown-bg);
+  color: var(--unknown);
+}
+
+/* 🚃 路線リスト */
+.line-list {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.line-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+}
+.line-row:first-child {
+  border-top: none;
+}
+.line-row .line-name {
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+}
+.line-row .line-company {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.line-row .ext {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ⚠️ 異常路線カード */
+.trouble-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--delay);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.trouble-card.suspended {
+  border-left-color: var(--suspended);
+}
+.trouble-card.other {
+  border-left-color: var(--other);
+}
+.trouble-card.resumed {
+  border-left-color: var(--resumed);
+}
+.trouble-card .tc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.trouble-card .tc-name {
+  font-weight: 700;
+}
+.trouble-card .tc-company {
+  font-size: 11px;
+  color: var(--muted);
+}
+.trouble-card .tc-detail {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.trouble-card .tc-meta {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* 🏢 会社見出し */
+.company-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 16px 0 6px;
+}
+
+/* 🔍 検索・絞り込み */
+.search-box {
+  width: 100%;
+  font-size: 16px; /* iOS の自動ズーム防止 */
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+}
+.filter-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.filter-row label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* 📄 メッセージ・フッター */
+.message {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.message.error {
+  border-color: var(--suspended);
+  color: var(--suspended);
+}
+
+.site-footer {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 12px 28px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.site-footer h2 {
+  font-size: 13px;
+  margin: 0 0 4px;
+  color: var(--text);
+}
+.site-footer ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+.site-footer p {
+  margin: 6px 0;
+}
